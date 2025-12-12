@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AÇAÍ EVEREST BERTIOGA - Qualidade Premium</title>
+    <meta name="description" content="Açaí Everest Bertioga: Qualidade premium. Açaís, sorvetes e massas. Compre no iFood, direto ou parceria. Entrega em Bertioga e São Sebastião.">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root { 
+            --magenta: #E91E63; 
+            --verde: #76FF03; 
+            --ciano: #00E5FF; 
+            --roxo: #1A0033; 
+            --negro: #0A0E27; 
+            --branco: #FFFFFF; 
+            --cinza: #B0B0B0; 
+        }
+        html { scroll-behavior: smooth; }
+        body { 
+            font-family: 'Montserrat', sans-serif; 
+            background: var(--negro); 
+            color: var(--branco); 
+            line-height: 1.6;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* FUNDO EVEREST - IMAGEM REAL CINEMATOGRÁFICA */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, 
+                        rgba(26, 0, 51, 0.8) 0%,
+                        rgba(15, 25, 50, 0.85) 25%,
+                        rgba(30, 20, 60, 0.83) 50%,
+                        rgba(10, 14, 39, 0.88) 75%,
+                        rgba(5, 5, 20, 0.95) 100%),
+                        url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1920&h=1080&fit=crop&q=80') center/cover fixed no-repeat;
+            background-blend-mode: overlay;
+            z-index: -1;
+            pointer-events: none;
+            filter: brightness(0.7) contrast(1.2) saturate(0.9);
+        }
+
+        /* Neve animada caindo */
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(1px 1px at 10% 20%, rgba(255,255,255,0.8), transparent 1px),
+                radial-gradient(1px 1px at 20% 30%, rgba(255,255,255,0.6), transparent 1px),
+                radial-gradient(1px 1px at 30% 15%, rgba(255,255,255,0.7), transparent 1px),
+                radial-gradient(1px 1px at 40% 40%, rgba(255,255,255,0.5), transparent 1px),
+                radial-gradient(1px 1px at 50% 10%, rgba(255,255,255,0.9), transparent 1px),
+                radial-gradient(1px 1px at 60% 50%, rgba(255,255,255,0.4), transparent 1px),
+                radial-gradient(1px 1px at 70% 25%, rgba(255,255,255,0.7), transparent 1px),
+                radial-gradient(1px 1px at 80% 60%, rgba(255,255,255,0.6), transparent 1px),
+                radial-gradient(1px 1px at 90% 35%, rgba(255,255,255,0.8), transparent 1px);
+            background-repeat: repeat;
+            background-size: 300px 300px;
+            background-position: 0 0;
+            z-index: -1;
+            pointer-events: none;
+            animation: snowFall 25s linear infinite;
+            opacity: 0.6;
+        }
+
+        @keyframes snowFall {
+            0% { background-position: 0 -300px; transform: translateY(-100px); }
+            100% { background-position: 0 300px; transform: translateY(100vh); }
+        }
+
+        /* NAVBAR */
+        nav { 
+            position: sticky; 
+            top: 0; 
+            background: rgba(26, 0, 51, 0.95);
+            padding: 1rem 2rem; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center;
+            z-index: 1000; 
+            border-bottom: 2px solid var(--magenta); 
+            box-shadow: 0 0 30px rgba(233, 30, 99, 0.4);
+            backdrop-filter: blur(10px);
+        }
+        .logo { display: flex; align-items: center; gap: 1rem; }
+        .logo-img { 
+            width: 80px; 
+            height: 80px; 
+            border-radius: 50%; 
+            background: transparent; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            color: white; 
+            font-weight: bold;
+            font-size: 1.5rem;
+            border: none;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+        .logo-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+        .logo-text { font-size: 0.9rem; font-weight: 800; line-height: 1.3; }
+        .logo-text .neon { color: var(--verde); }
+        
+        .nav-links { display: flex; gap: 2rem; list-style: none; }
+        .nav-links a { color: white; text-decoration: none; font-weight: 600; transition: all 0.3s; font-size: 0.95rem; }
+        .nav-links a:hover { color: var(--verde); text-shadow: 0 0 10px var(--verde); }
+        .nav-cta { 
+            background: var(--verde); 
+            color: black; 
+            padding: 0.7rem 1.5rem; 
+            border-radius: 25px; 
+            text-decoration: none; 
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: 0 0 15px rgba(118, 255, 3, 0.4);
+            border: none;
+            cursor: pointer;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.9rem;
+        }
+        .nav-cta:hover { transform: scale(1.05); box-shadow: 0 0 25px rgba(118, 255, 3, 0.8); }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            nav { padding: 0.8rem 1rem; }
+            .logo-img { width: 60px; height: 60px; }
+            .logo-text { font-size: 0.75rem; }
+        }
+
+        /* HERO */
+        .hero { 
+            min-height: 90vh; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            text-align: center; 
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+            z-index: 2;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 20% 50%, rgba(233, 30, 99, 0.15) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(0, 229, 255, 0.1) 0%, transparent 50%);
+            z-index: 0;
+        }
+        .hero-content { position: relative; z-index: 10; max-width: 900px; animation: fadeInUp 1s ease-out; }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+        
+        .hero h1 { 
+            font-size: 3.5rem; 
+            color: white; 
+            margin-bottom: 1rem; 
+            text-shadow: 0 0 30px rgba(233, 30, 99, 0.6), 0 0 60px rgba(233, 30, 99, 0.3);
+            line-height: 1.2;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+        .hero-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--magenta), #ff1493);
+            color: white;
+            padding: 0.8rem 1.8rem;
+            border-radius: 25px;
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+            font-weight: 700;
+            box-shadow: 0 0 20px rgba(233, 30, 99, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .hero p { 
+            font-size: 1.2rem; 
+            color: var(--cinza); 
+            margin-bottom: 2rem; 
+            max-width: 700px; 
+            margin-left: auto; 
+            margin-right: auto;
+            line-height: 1.8;
+        }
+        .hero-ctas { display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap; }
+
+        /* BUTTONS */
+        .btn { 
+            padding: 1rem 2.5rem; 
+            margin: 0.5rem;
+            border: none;
+            border-radius: 30px; 
+            cursor: pointer; 
+            font-weight: 700; 
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.320, 1);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.9rem;
+            position: relative;
+            overflow: hidden;
+        }
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            transition: left 0.4s ease;
+            z-index: -1;
+        }
+        .btn-primary { 
+            background: var(--verde); 
+            color: black;
+            box-shadow: 0 0 20px rgba(118, 255, 3, 0.5);
+        }
+        .btn-primary:hover { 
+            transform: translateY(-4px);
+            box-shadow: 0 0 40px rgba(118, 255, 3, 0.9);
+            text-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+        }
+        .btn-secondary { 
+            background: var(--magenta); 
+            color: white;
+            box-shadow: 0 0 20px rgba(233, 30, 99, 0.5);
+            border: 2px solid var(--magenta);
+        }
+        .btn-secondary:hover { 
+            transform: translateY(-4px);
+            box-shadow: 0 0 40px rgba(233, 30, 99, 0.9);
+            background: #ff1493;
+            border-color: #ff1493;
+        }
+        .btn-sm { padding: 0.7rem 1.5rem; font-size: 0.8rem; }
+
+        /* SECTIONS */
+        section { padding: 6rem 2rem; max-width: 1400px; margin: 0 auto; position: relative; z-index: 2; }
+        h2 { 
+            font-size: 2.5rem; 
+            font-weight: 800; 
+            text-align: center; 
+            color: white; 
+            margin-bottom: 1rem; 
+            text-shadow: 0 0 15px rgba(233, 30, 99, 0.5);
+            letter-spacing: -1px;
+        }
+        .section-subtitle { 
+            font-size: 1.1rem; 
+            color: var(--cinza); 
+            text-align: center; 
+            margin-bottom: 3rem;
+            font-weight: 500;
+        }
+
+        /* CARDS GRID */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        .card {
+            background: rgba(26, 0, 51, 0.75);
+            border: 2px solid var(--magenta);
+            border-radius: 15px;
+            padding: 2.5rem 2rem;
+            text-align: center;
+            transition: all 0.4s ease;
+            box-shadow: 0 0 20px rgba(233, 30, 99, 0.25);
+            backdrop-filter: blur(10px);
+        }
+        .card:hover {
+            transform: translateY(-12px);
+            border-color: var(--verde);
+            box-shadow: 0 0 40px rgba(118, 255, 3, 0.5);
+            background: rgba(26, 0, 51, 0.95);
+        }
+        .card-icon { font-size: 3rem; margin-bottom: 1rem; }
+        .card h3 { font-size: 1.3rem; color: var(--verde); margin-bottom: 0.5rem; font-weight: 700; }
+        .card p { color: var(--cinza); line-height: 1.7; }
+
+        /* TABS */
+        .tabs { display: flex; gap: 1rem; margin-bottom: 2rem; flex-wrap: wrap; justify-content: center; }
+        .tab-btn {
+            padding: 0.9rem 2rem;
+            background: rgba(26, 0, 51, 0.75);
+            color: white;
+            border: 2px solid var(--magenta);
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+        .tab-btn.active { 
+            background: var(--magenta); 
+            color: white; 
+            box-shadow: 0 0 30px rgba(233, 30, 99, 0.6);
+            transform: scale(1.05);
+        }
+        .tab-btn:hover { 
+            border-color: var(--verde); 
+            color: var(--verde);
+            box-shadow: 0 0 15px rgba(118, 255, 3, 0.3);
+        }
+
+        /* PRODUCTS */
+        .tab-content { display: none; }
+        .tab-content.active { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; }
+
+        .product-card {
+            background: rgba(26, 0, 51, 0.85);
+            border: 2px solid var(--magenta);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            box-shadow: 0 0 20px rgba(233, 30, 99, 0.3);
+            backdrop-filter: blur(10px);
+        }
+        .product-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--verde);
+            box-shadow: 0 0 35px rgba(118, 255, 3, 0.6);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 250px;
+            background: linear-gradient(135deg, rgba(233, 30, 99, 0.2), rgba(118, 255, 3, 0.1));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            border-bottom: 2px solid var(--magenta);
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: none;
+            transition: transform 0.4s ease;
+        }
+        .product-image.com-imagem {
+            background: none;
+            font-size: 0;
+        }
+        .product-image.com-imagem img {
+            display: block;
+        }
+        .product-card:hover .product-image img {
+            transform: scale(1.05);
+        }
+
+        .product-info { padding: 2rem 1.5rem; }
+        .product-name { 
+            font-size: 1.4rem; 
+            font-weight: 800; 
+            color: var(--verde); 
+            margin-bottom: 0.8rem;
+            letter-spacing: -0.5px;
+        }
+        .product-desc { 
+            color: var(--cinza); 
+            font-size: 0.95rem; 
+            margin-bottom: 1.5rem; 
+            line-height: 1.6;
+            font-weight: 500;
+        }
+
+        .product-sizes { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-bottom: 1.5rem; justify-content: center; }
+        .size-badge {
+            background: rgba(118, 255, 3, 0.2);
+            color: var(--verde);
+            padding: 0.5rem 1.2rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            border: 1.5px solid var(--verde);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* MAP */
+        .map-container {
+            margin-top: 2rem;
+            border-radius: 15px;
+            overflow: hidden;
+            border: 2px solid var(--magenta);
+            box-shadow: 0 0 30px rgba(233, 30, 99, 0.4);
+        }
+        .map-wrapper {
+            width: 100%;
+            height: 500px;
+            border-radius: 15px;
+            overflow: hidden;
+        }
+        .map-wrapper iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        .map-info {
+            background: rgba(26, 0, 51, 0.9);
+            border: 2px solid var(--magenta);
+            border-top: none;
+            padding: 2.5rem;
+            text-align: center;
+        }
+        .map-info-text { 
+            color: var(--cinza); 
+            margin-bottom: 2rem; 
+            font-size: 1rem;
+            line-height: 1.8;
+        }
+        .map-info-text strong { color: var(--verde); font-weight: 700; }
+        .map-actions {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* FOOTER */
+        footer {
+            background: rgba(10, 14, 39, 0.98);
+            border-top: 2px solid var(--magenta);
+            padding: 4rem 2rem 2rem;
+            text-align: center;
+            color: var(--cinza);
+            margin-top: 3rem;
+            position: relative;
+            z-index: 2;
+        }
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto 2rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2.5rem;
+            text-align: left;
+        }
+        .footer-section h4 { 
+            color: var(--verde); 
+            margin-bottom: 1.2rem;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+        .footer-section a {
+            color: var(--verde);
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        .footer-section a:hover {
+            color: var(--verde);
+            text-shadow: 0 0 10px rgba(118, 255, 3, 0.5);
+        }
+        .footer-bottom {
+            text-align: center;
+            color: var(--cinza);
+            font-size: 0.85rem;
+            border-top: 1px solid rgba(233, 30, 99, 0.25);
+            padding-top: 2rem;
+            margin-top: 2rem;
+            font-weight: 500;
+        }
+
+        /* WHATSAPP */
+        .whatsapp-btn {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 70px;
+            height: 70px;
+            background: var(--verde);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: black;
+            font-size: 2.2rem;
+            cursor: pointer;
+            z-index: 999;
+            text-decoration: none;
+            border: none;
+            box-shadow: 0 0 30px rgba(118, 255, 3, 0.7);
+            animation: pulse 2s infinite;
+            transition: all 0.3s;
+            font-family: 'Montserrat', sans-serif;
+        }
+        @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.12); } }
+        .whatsapp-btn:hover { 
+            transform: scale(1.2); 
+            box-shadow: 0 0 50px rgba(118, 255, 3, 1);
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2rem; }
+            h2 { font-size: 1.8rem; }
+            .hero-ctas { flex-direction: column; }
+            .btn { width: 90%; padding: 0.9rem 2rem; }
+            .map-wrapper { height: 300px; }
+            .map-actions { flex-direction: column; }
+            .map-actions .btn { width: 100%; }
+            .product-card { margin: 0; }
+            section { padding: 4rem 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+    <div class="logo">
+        <div class="logo-img"><img src="https://agi-prod-file-upload-public-main-use1.s3.amazonaws.com/2a17003f-ac84-4925-b6be-7d7b6b0db5b1" alt="Logo Açaí Everest"></div>
+        <div class="logo-text">AÇAÍ<br><span class="neon">EVEREST</span><br>BERTIOGA</div>
+    </div>
+    <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#pilares">Pilares</a></li>
+        <li><a href="#produtos">Catálogo</a></li>
+        <li><a href="#cobertura">Cobertura</a></li>
+        <li><a href="#contato">Contato</a></li>
+    </ul>
+    <button onclick="abrirWhatsApp('5511996444539')" class="nav-cta">💬 Chat</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+    <div class="hero-content">
+        <div class="hero-badge">🏔️ O PICO DA QUALIDADE</div>
+        <h1>AÇAÍ EVEREST<br>BERTIOGA</h1>
+        <p>Qualidade premium em cada pedida. Açaí, sorvete e cupuaçu que chegam gelados e perfeitos na sua porta.</p>
+        <div class="hero-ctas">
+            <a href="#produtos" class="btn btn-primary">🎯 Ver Catálogo</a>
+            <button onclick="window.open('https://www.ifood.com.br/delivery/bertioga-sp/acai-everest-bertioga-jardim-vicente-de-carvalho/d7de09e6-4c4a-4b19-8c40-935a3108f1f6', '_blank')" class="btn btn-secondary">📱 Pedir no iFood</button>
+        </div>
+    </div>
+</section>
+
+<!-- PILARES -->
+<section id="pilares">
+    <h2>Por Que Escolher</h2>
+    <p class="section-subtitle">Nossa diferença está nos detalhes que fazem a diferença</p>
+    <div class="cards-grid">
+        <div class="card">
+            <div class="card-icon">⭐</div>
+            <h3>QUALIDADE</h3>
+            <p>Matéria-prima selecionada e testada. Cada lote passa por controle rigoroso para garantir perfeição em cada pedida.</p>
+        </div>
+        <div class="card">
+            <div class="card-icon">❄️</div>
+            <h3>CONSERVAÇÃO</h3>
+            <p>Tecnologia premium de refrigeração que mantém a qualidade intacta do açaí, sorvete e cupuaçu gelados e perfeitos.</p>
+        </div>
+        <div class="card">
+            <div class="card-icon">🏍️</div>
+            <h3>ENTREGA</h3>
+            <p>Rápida e confiável em Bertioga e São Sebastião. Chegando sempre gelado na sua casa ou comércio.</p>
+        </div>
+    </div>
+</section>
+
+<!-- CATÁLOGO -->
+<section id="produtos">
+    <h2>Catálogo de Produtos</h2>
+    <p class="section-subtitle">Açaís premium, massas tropicais e sorvetes sofisticados</p>
+    
+    <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab('acai', this)">🫐 Açaís</button>
+        <button class="tab-btn" onclick="switchTab('massas', this)">🌴 Massas</button>
+        <button class="tab-btn" onclick="switchTab('sorvetes', this)">🍦 Sorvetes</button>
+    </div>
+
+    <!-- AÇAÍS -->
+    <div id="acai" class="tab-content active">
+        <div class="product-card"><div class="product-image com-imagem"><img src="https://agi-prod-file-upload-public-main-use1.s3.amazonaws.com/bb01e42c-03f9-486f-86ff-6a96f49dfc27" alt="Açaí Natural"></div><div class="product-info"><div class="product-name">Açaí Natural</div><p class="product-desc">Açaí puro, sem aditivos. Sabor autêntico e intenso.</p><div class="product-sizes"><span class="size-badge">10L</span><span class="size-badge">5L</span><span class="size-badge">1.5L</span></div><button onclick="abrirWhatsApp('5511996444539')" class="btn btn-primary btn-sm" style="width: 100%; margin-top: 1rem;">Pedir</button></div></div>
+        <div class="product-card"><div class="product-image com-imagem"><img src="https://agi-prod-file-upload-public-main-use1.s3.amazonaws.com/f9de852d-e56f-4b60-8978-481fee9b875e" alt="Açaí com Guaraná"></div><div class="product-info"><div class="product-name">Açaí com Guaraná</div><p class="product-desc">Açaí energizante com guaraná natural. Ideal para energia e disposição.</p><div class="product-sizes"><span class="size-badge">10L</span><span class="size-badge">5L</span><span class="size-badge">1.5L</span></div><button onclick="abrirWhatsApp('5511996444539')" class="btn btn-primary btn-sm" style="width: 100%; margin-top: 1rem;">Pedir</button></div></div>
+        <div class="product-card"><div class="product-image com-imagem"><img src="https://agi-prod-file-upload-public-main-use1.s3.amazonaws.com/8218491e-00ab-48a0-a79e-f4b49412aac3" alt="Açaí com Morango"></div><div class="product-info"><div class="product-name">Açaí com Morango</div><p class="product-desc">Combinação deliciosa com sabor refrescante de morango fresco.</p><div class="product-sizes"><span class="size-badge">10L</span><span class="size-badge">5L</span><span class="size-badge">1.5L</span></div><button onclick="abrirWhatsApp('5511996444539')" class="btn btn-primary btn-sm" style="width: 100%; margin-top: 1rem;">Pedir</button></div></div>
+        <div class="product-card"><div class="product-image com-imagem"><img src="https://agi-prod-file-upload-public-main-use1.s3.amazonaws.com/adde23fd-4423-4fb7-8da5-275e15242fe5" alt="Açaí com Banana"></div><div class="product-info"><div class="product-name">Açaí com Banana</div><p class="product-desc">Açaí cremoso com toque natural de banana madura e doce.</p><div class="product-sizes"><span class="size-badge">10L</span><span class="size-badge">5L</span><span class="size-badge">1.5L</span></div><button onclick="abrirWhatsApp('5511996444539')" class="btn btn-primary btn-sm" style="width: 100%; margin-top: 1rem;">Pedir</button></div></div>
+        <div class="product-card"><div class="product-image com-imagem"><img src="https://agi-prod-file-upload-public-main-use1.s3.amazonaws.com/b61a9219-edca-469b-b5ae-65f6d66e4d8f" alt="Casadinho"></div><div class="product-info"><div class="product-name">Casadinho (Açaí + Cupuaçu)</div><p class="product-desc">A dupla perfeita! Açaí e cupuaçu juntos em perfeita harmonia.</p><div class="product-sizes"><span class="size-badge">5L</span><span class="size-badge">1.5L</span></div><button onclick="abrirWhatsApp('5511996444539')" class="btn btn-primary btn-sm" style="width: 100%; margin-top: 1rem;">Pedir</button></div></div>
+    </div>
+
+    <!-- MASSAS -->
+    <div id="massas" class="tab-content">
+        <div class="product-card"><div class="product-image com-imagem"><img src="https://agi-prod-file-upload-public-main-use1.s3.amazonaws.com/a8c9c8dc-4dbc-4018-9321-a0924f1deb5e" alt="Cupuaçu"></div><div class="product-info"><div class="product-name">Cupuaçu</div><p class="product-desc">Massa pura de cupuaçu. Tropical, refrescante e sofisticada.</p><div class="product-sizes"><span class="size-badge">10L</span><span class="size-badge">5L</span><span class="size-badge">1.5L</span></div><button onclick="abrirWhatsApp('5511996444539')" class="btn btn-primary btn-sm" style="width: 100%; margin-top: 1rem;">Pedir</button></div></div>
+        <div class="product-card"><div class="product-image com-imagem"><img src="https://agi-prod-file-upload-public-main-use1.s3.amazonaws.com/c5f48c29-aa11-4063-bba3-54c2af170b6e" alt="Pitaia"></div><div class="product-info"><div class="product-name">Pitaia</div><p class="product-desc">Massa de pitaia rosa. Leveza, sabor sofisticado e exótico.</p><div class="product-sizes"><span class="size-badge">5L</span><span class="size-badge">1.5L</span></div><button onclick="abrirWhatsApp('5511996444539')" class="btn btn-primary btn-sm" style="width: 100%; margin-top: 1rem;">Pedir</button></div></div>
+    </div>
+
+    <!-- SORVETES -->
+    <div id="sorvetes" class="tab-content">
+        <div class="product-card"><div class="product-image com-imagem"><img src="https://agi-prod-file-upload-public-main-use1.s3.amazonaws.com/011683bd-0dc0-4ea9-b16d-0416e267e9db" alt="Sorvete Flocos"></div><div class="product-info"><div class="product-name">Sorvete Flocos</div><p class="product-desc">Cremoso com toque irresistível de flocos de milho crocante.</p><div class="product-sizes"><span class="size-badge">7L</span><span class="size-badge">1.5L</span></div><button onclick="abrirWhatsApp('5511996444539')" class="btn btn-primary btn-sm" style="width: 100%; margin-top: 1rem;">Pedir</button></div></div>
+        <div class="product-card"><div class="product-image com-imagem"><img src="https://agi-prod-file-upload-public-main-use1.s3.amazonaws.com/86f4a202-2e9e-476d-9bfd-542a10266fc8" alt="Sorvete Morango"></div><div class="product-info"><div class="product-name">Sorvete Morango</div><p class="product-desc">Sabor fresco e natural com gosto autêntico de morango.</p><div class="product-sizes"><span class="size-badge">7L</span><span class="size-badge">1.5L</span></div><button onclick="abrirWhatsApp('5511996444539')" class="btn btn-primary btn-sm" style="width: 100%; margin-top: 1rem;">Pedir</button></div></div>
+        <div class="product-card"><div class="product-image com-imagem"><img src="https://agi-prod-file-upload-public-main-use1.s3.amazonaws.com/24cc5d0d-70aa-45d1-a3bd-72d4211bd3ec" alt="Sorvete Sensação"></div><div class="product-info"><div class="product-name">Sorvete Sensação</div><p class="product-desc">Sabor exclusivo Everest. Único, especial e irresistível.</p><div class="product-sizes"><span class="size-badge">7L</span><span class="size-badge">1.5L</span></div><button onclick="abrirWhatsApp('5511996444539')" class="btn btn-primary btn-sm" style="width: 100%; margin-top: 1rem;">Pedir</button></div></div>
+        <div class="product-card"><div class="product-image com-imagem"><img src="https://agi-prod-file-upload-public-main-use1.s3.amazonaws.com/ad477756-d416-45b8-9199-0639d43a32fc" alt="Sorvete Nata"></div><div class="product-info"><div class="product-name">Sorvete Nata</div><p class="product-desc">Cremoso e delicado. Para paladares sofisticados e requintados.</p><div class="product-sizes"><span class="size-badge">7L</span><span class="size-badge">1.5L</span></div><button onclick="abrirWhatsApp('5511996444539')" class="btn btn-primary btn-sm" style="width: 100%; margin-top: 1rem;">Pedir</button></div></div>
+        <div class="product-card"><div class="product-image com-imagem"><img src="https://agi-prod-file-upload-public-main-use1.s3.amazonaws.com/f62cf03c-74ca-4ed6-83ca-2c2fe7f80949" alt="Sorvete Ninho"></div><div class="product-info"><div class="product-name">Sorvete Ninho</div><p class="product-desc">Doce e cremoso com leite em pó integral de qualidade premium.</p><div class="product-sizes"><span class="size-badge">7L</span><span class="size-badge">1.5L</span></div><button onclick="abrirWhatsApp('5511996444539')" class="btn btn-primary btn-sm" style="width: 100%; margin-top: 1rem;">Pedir</button></div></div>
+        <div class="product-card"><div class="product-image com-imagem"><img src="https://agi-prod-file-upload-public-main-use1.s3.amazonaws.com/de28e89f-49a5-457f-a4a4-b828bf00288f" alt="Sorvete Milho Verde"></div><div class="product-info"><div class="product-name">Sorvete Milho Verde</div><p class="product-desc">Sabor único e refrescante que remete à tradição brasileira.</p><div class="product-sizes"><span class="size-badge">7L</span><span class="size-badge">1.5L</span></div><button onclick="abrirWhatsApp('5511996444539')" class="btn btn-primary btn-sm" style="width: 100%; margin-top: 1rem;">Pedir</button></div></div>
+        <div class="product-card"><div class="product-image com-imagem"><img src="https://agi-prod-file-upload-public-main-use1.s3.amazonaws.com/b74221b2-08c2-4105-a3de-d40314132835" alt="Sorvete Chocolate"></div><div class="product-info"><div class="product-name">Sorvete Chocolate</div><p class="product-desc">Chocolate intenso, cremoso e envolvente. Para amantes de chocolate.</p><div class="product-sizes"><span class="size-badge">7L</span><span class="size-badge">1.5L</span></div><button onclick="abrirWhatsApp('5511996444539')" class="btn btn-primary btn-sm" style="width: 100%; margin-top: 1rem;">Pedir</button></div></div>
+        <div class="product-card"><div class="product-image com-imagem"><img src="https://agi-prod-file-upload-public-main-use1.s3.amazonaws.com/60de0c91-5b8c-48da-8e6d-3d5282befc8d" alt="Sorvete Passas ao Rum"></div><div class="product-info"><div class="product-name">Sorvete Passas ao Rum</div><p class="product-desc">Sofisticado e elegante. Para momentos especiais e requintados.</p><div class="product-sizes"><span class="size-badge">7L</span><span class="size-badge">1.5L</span></div><button onclick="abrirWhatsApp('5511996444539')" class="btn btn-primary btn-sm" style="width: 100%; margin-top: 1rem;">Pedir</button></div></div>
+        <div class="product-card"><div class="product-image com-imagem"><img src="https://agi-prod-file-upload-public-main-use1.s3.amazonaws.com/5799a8d2-621f-46a5-842e-5d3616c6f25c" alt="Sorvete Coco"></div><div class="product-info"><div class="product-name">Sorvete Coco</div><p class="product-desc">Tropical e refrescante. Traz o gosto das praias paradisíacas.</p><div class="product-sizes"><span class="size-badge">7L</span><span class="size-badge">1.5L</span></div><button onclick="abrirWhatsApp('5511996444539')" class="btn btn-primary btn-sm" style="width: 100%; margin-top: 1rem;">Pedir</button></div></div>
+        <div class="product-card"><div class="product-image com-imagem"><img src="https://agi-prod-file-upload-public-main-use1.s3.amazonaws.com/9bbfa107-a5b1-4228-bc8b-e825357bf31a" alt="Sorvete Pistache"></div><div class="product-info"><div class="product-name">Sorvete Pistache</div><p class="product-desc">Premium e exclusivo. Sabor sofisticado para paladares exigentes.</p><div class="product-sizes"><span class="size-badge">7L</span><span class="size-badge">1.5L</span></div><button onclick="abrirWhatsApp('5511996444539')" class="btn btn-primary btn-sm" style="width: 100%; margin-top: 1rem;">Pedir</button></div></div>
+    </div>
+</section>
+
+<!-- CANAIS DE COMPRA -->
+<section id="canais">
+    <h2>Formas de Comprar</h2>
+    <p class="section-subtitle">Escolha o canal que melhor se adapta a você</p>
+    <div class="cards-grid">
+        <div class="card">
+            <div class="card-icon">📱</div>
+            <h3>iFood</h3>
+            <p>Delivery rápido e seguro. Peça pelo app com facilidade e rastreie seu pedido em tempo real.</p>
+            <button onclick="window.open('https://www.ifood.com.br/delivery/bertioga-sp/acai-everest-bertioga-jardim-vicente-de-carvalho/d7de09e6-4c4a-4b19-8c40-935a3108f1f6', '_blank')" class="btn btn-primary btn-sm" style="width: 100%; margin-top: 1rem;">Acessar Loja</button>
+        </div>
+        <div class="card">
+            <div class="card-icon">📦</div>
+            <h3>Compra Direta</h3>
+            <p>WhatsApp direto. Preços acessíveis para consumidor final com atendimento personalizado.</p>
+            <button onclick="abrirWhatsApp('5511996444539')" class="btn btn-primary btn-sm" style="width: 100%; margin-top: 1rem;">Fazer Pedido</button>
+        </div>
+        <div class="card">
+            <div class="card-icon">🏪</div>
+            <h3>Parceria</h3>
+            <p>Comerciante? Condições especiais e suporte dedicado para sua revenda.</p>
+            <button onclick="abrirWhatsApp('5511996444539')" class="btn btn-primary btn-sm" style="width: 100%; margin-top: 1rem;">Ser Parceiro</button>
+        </div>
+    </div>
+</section>
+
+<!-- COBERTURA -->
+<section id="cobertura">
+    <h2>Área de Cobertura</h2>
+    <p class="section-subtitle">Entregamos em todo litoral sul e norte de Bertioga e São Sebastião</p>
+    <div class="map-container">
+        <div class="map-wrapper">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m16!1m12!1m3!1d117660.82345671582!2d-46.30298!3d-23.76467!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!2m1!1sBertioga%20SP!5e0!3m2!1spt-BR!2sbr!4v1234567890" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+        <div class="map-info">
+            <div class="map-info-text">
+                <strong>📍 Cobertura de Entrega Completa:</strong><br>
+                ✅ Bertioga (Litoral Sul e Norte - todos os bairros)<br>
+                ✅ São Sebastião (Litoral - todos os bairros)<br>
+                ✅ Caruara a Costão de São Sebastião<br>
+                <br>
+                <strong>📍 Travessa Adélson Riesco, 86 • Bertioga - SP, 11250-569</strong>
+            </div>
+            <div class="map-actions">
+                <button onclick="window.open('https://www.google.com/maps/search/Travessa+Ad%C3%A9lson+Riesco+86+Bertioga+SP/@-23.8702,-46.1325,15z', '_blank')" class="btn btn-primary btn-sm">📍 Ver no Google Maps</button>
+                <button onclick="document.getElementById('agendamento').scrollIntoView({behavior: 'smooth'})" class="btn btn-secondary btn-sm">📅 Agendar Visita</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CONTATO -->
+<section id="contato">
+    <h2>Entre em Contato</h2>
+    <p class="section-subtitle">Estamos prontos para atender você com excelência</p>
+    <div class="cards-grid">
+        <div class="card">
+            <div class="card-icon">📱</div>
+            <h3>WhatsApp</h3>
+            <p><strong>(11) 99644-4539</strong><br>Atendimento rápido e personalizado 24/7</p>
+            <button onclick="abrirWhatsApp('5511996444539')" class="btn btn-primary btn-sm" style="width: 100%; margin-top: 1rem;">Chat Agora</button>
+        </div>
+        <div class="card">
+            <div class="card-icon">📍</div>
+            <h3>Endereço</h3>
+            <p><strong>Travessa Adélson Riesco, 86</strong><br>Bertioga - SP, 11250-569</p>
+            <button onclick="window.open('https://www.google.com/maps/search/Travessa+Ad%C3%A9lson+Riesco+86+Bertioga+SP/@-23.8702,-46.1325,15z', '_blank')" class="btn btn-primary btn-sm" style="width: 100%; margin-top: 1rem;">📍 Google Maps</button>
+        </div>
+        <div class="card">
+            <div class="card-icon">🕒</div>
+            <h3>Horário</h3>
+            <p><strong>Segunda a Domingo</strong><br>7h às 20h</p>
+            <button onclick="document.getElementById('agendamento').scrollIntoView({behavior: 'smooth'})" class="btn btn-secondary btn-sm" style="width: 100%; margin-top: 1rem;">📅 Agendar</button>
+        </div>
+    </div>
+</section>
+
+<!-- AGENDAMENTO VISITA -->
+<section id="agendamento">
+    <h2>Visita ao Seu Comércio</h2>
+    <p class="section-subtitle">Nosso representante vai até você com amostras premium e propostas exclusivas</p>
+    <div style="max-width: 600px; margin: 0 auto; text-align: center;">
+        <div style="background: rgba(26, 0, 51, 0.9); padding: 3.5rem 2.5rem; border: 2px solid var(--magenta); border-radius: 20px; box-shadow: 0 0 40px rgba(233, 30, 99, 0.4);">
+            <div style="font-size: 4rem; margin-bottom: 1.5rem;">📅</div>
+            <h3 style="color: var(--verde); margin-bottom: 1rem; font-size: 1.4rem; font-weight: 800;">Agende sua Visita Agora</h3>
+            <p style="color: var(--cinza); margin-bottom: 2rem; font-size: 1rem; line-height: 1.8;">Clique no botão abaixo e reserve a visita do nosso representante com amostras e propostas especiais</p>
+            <button onclick="abrirWhatsAppComMensagem('5511996444539', 'Olá! Gostaria de agendar uma visita do representante.')" class="btn btn-primary" style="width: 100%; margin-bottom: 1rem; font-size: 0.95rem;">📅 Fazer Reserva Agora</button>
+        </div>
+        <p style="text-align: center; color: var(--cinza); margin-top: 2rem; font-size: 0.9rem;">✓ Você será atendido rapidamente via WhatsApp</p>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="footer-content">
+        <div class="footer-section">
+            <h4>Açaí Everest Bertioga</h4>
+            <p>Fornecedor oficial de açaí, sorvete e cupuaçu premium na região de Bertioga. Qualidade garantida em todos os canais de venda.</p>
+        </div>
+        <div class="footer-section">
+            <h4>Contato Rápido</h4>
+            <p>📱 <strong>(11) 99644-4539</strong><br>📍 Bertioga - SP<br>🕒 Seg-Dom, 7h-20h<br>🌐 iFood: Açaí Everest Bertioga</p>
+        </div>
+        <div class="footer-section">
+            <h4>Navegação</h4>
+            <p><a href="#home">Home</a><br>
+            <a href="#pilares">Por Que Escolher</a><br>
+            <a href="#produtos">Catálogo</a><br>
+            <a href="#cobertura">Cobertura</a><br>
+            <a href="#contato">Contato</a></p>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2025 Açaí Everest Bertioga. Todos os direitos reservados. | Qualidade Premium • Entrega Confiável • Inovação</p>
+    </div>
+</footer>
+
+<!-- BOTÃO WHATSAPP FLUTUANTE -->
+<button onclick="abrirWhatsApp('5511996444539')" class="whatsapp-btn" title="Chat com a gente!">💬</button>
+
+<script>
+function switchTab(tabName, btn) {
+    const tabs = document.querySelectorAll('.tab-content');
+    tabs.forEach(t => t.classList.remove('active'));
+    
+    const buttons = document.querySelectorAll('.tab-btn');
+    buttons.forEach(b => b.classList.remove('active'));
+    
+    document.getElementById(tabName).classList.add('active');
+    btn.classList.add('active');
+}
+
+function abrirWhatsApp(numero) {
+    window.open('https://wa.me/' + numero, '_blank');
+}
+
+function abrirWhatsAppComMensagem(numero, mensagem) {
+    const mensagemCodificada = encodeURIComponent(mensagem);
+    window.open('https://wa.me/' + numero + '?text=' + mensagemCodificada, '_blank');
+}
+
+// Smooth scroll para links internos
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+        const href = this.getAttribute('href');
+        if (href !== '#' && document.querySelector(href)) {
+            e.preventDefault();
+            document.querySelector(href).scrollIntoView({
+                behavior: 'smooth'
+            });
+        }
+    });
+});
+
+console.log('✅ Site Açaí Everest Bertioga carregado com sucesso!');
+</script>
+
+</body>
+</html>
